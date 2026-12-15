@@ -1,13 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { BeforeAfter } from "@/components/site/BeforeAfter";
+import { Faq } from "@/components/site/Faq";
+import { FinalCta } from "@/components/site/FinalCta";
 import { Hero } from "@/components/site/Hero";
+import { MeetDay } from "@/components/site/MeetDay";
 import { Logo } from "@/components/site/Logo";
 import { Navbar } from "@/components/site/Navbar";
 import { Perspectives } from "@/components/site/Perspectives";
 import { WaterBackdrop } from "@/components/site/WaterBackdrop";
 import { ProductSection } from "@/components/site/ProductSection";
+import { Trust } from "@/components/site/Trust";
 import { useScrollScene } from "@/components/site/use-scroll-scene";
+import { VideoCoaching } from "@/components/site/VideoCoaching";
 
 const TITLE = "Lane8 — Every swim has a story";
 const DESCRIPTION =
@@ -41,15 +46,12 @@ function Index() {
         <ProductSection />
         <Perspectives />
         <BeforeAfter />
+        <VideoCoaching />
+        <MeetDay />
+        <Trust />
+        <Faq />
+        <FinalCta />
       </main>
-      <footer className="relative z-10 border-t border-foreground/10 px-5 py-10 sm:px-8">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
-          <Logo className="text-xl text-foreground" />
-          <p className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-            Sample data · All names fictional
-          </p>
-        </div>
-      </footer>
     </div>
   );
 }

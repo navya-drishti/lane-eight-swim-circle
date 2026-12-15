@@ -1,6 +1,7 @@
 export const WATER_VERTEX = /* glsl */ `
+attribute vec2 position;
 void main() {
-  gl_Position = vec4(position, 1.0);
+  gl_Position = vec4(position, 0.0, 1.0);
 }
 `;
 
@@ -10,7 +11,7 @@ precision highp float;
 uniform vec2 uResolution;
 uniform float uTime;
 uniform float uDepth;        // 0 = surface, 1 = deep (scroll-driven)
-uniform vec2 uRipples[8];    // xy = position (px), z = birth time, w = strength
+uniform vec4 uRipples[8];    // xy = position (px), z = birth time, w = strength
 uniform float uRippleCount;
 
 // Value noise
