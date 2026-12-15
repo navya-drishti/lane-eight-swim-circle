@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- three.js / @react-three/fiber code lives only in `src/components/site/ParticleField.tsx`, loaded with `React.lazy` from `ParticleBackdrop.tsx` after a client-side check. Why: the page is server-rendered and mobile / reduced-motion visitors must never download or run the 3D scene.
+- Scroll progress reaches the 3D scene through the plain object in `src/components/site/field-state.ts`, written by GSAP ScrollTrigger and read in `useFrame`. Why: React state at 60fps re-renders the page.
+- Sections that particles should settle around mark their cards with `data-field-card`. Why: the field reads live card positions from the DOM each frame.
+- Lenis drives scrolling and is ticked from the GSAP ticker (`use-scroll-scene.ts`); both are skipped for reduced motion. Why: one clock keeps ScrollTrigger and smooth scroll in sync.
+- Entrance animations above the fold use the CSS classes in `src/styles.css` (`hero-rise`, `hero-fade`), not JS. Why: no flash of hidden content before hydration.
