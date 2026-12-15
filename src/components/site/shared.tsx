@@ -12,7 +12,7 @@ export function Reveal({
   delay = 0,
 }: {
   children: ReactNode;
-  className?: string;
+  className?: string | undefined;
   delay?: number;
 }) {
   return (
@@ -39,7 +39,7 @@ export function SectionHeader({
   label: string;
   title: string;
   lead?: string;
-  className?: string;
+  className?: string | undefined;
 }) {
   return (
     <Reveal className={className ?? ""}>
@@ -78,7 +78,7 @@ export function Segments({
 }: {
   total: number;
   filled: number;
-  className?: string;
+  className?: string | undefined;
   on?: string;
   off?: string;
 }) {
