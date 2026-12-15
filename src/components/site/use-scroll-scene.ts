@@ -3,8 +3,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { useEffect } from "react";
 
-import { fieldState } from "./field-state";
-
 /** Smooth scrolling plus the scroll-driven hero timeline. */
 export function useScrollScene() {
   useEffect(() => {
@@ -21,21 +19,6 @@ export function useScrollScene() {
     }
 
     const ctx = gsap.context(() => {
-      gsap.to(fieldState, {
-        wave: 1,
-        ease: "none",
-        scrollTrigger: { trigger: "#top", start: "top top", end: "60% top", scrub: 0.6 },
-      });
-      gsap.to(fieldState, {
-        settle: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "[data-field-targets]",
-          start: "top 96%",
-          end: "top 50%",
-          scrub: 0.6,
-        },
-      });
       if (!reduce) {
         gsap.to("[data-hero-content]", {
           yPercent: -6,
@@ -50,8 +33,6 @@ export function useScrollScene() {
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis?.destroy();
-      fieldState.wave = 0;
-      fieldState.settle = 0;
     };
   }, []);
 }

@@ -1,13 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 
 import { Hero } from "@/components/site/Hero";
 import { Logo } from "@/components/site/Logo";
 import { Navbar } from "@/components/site/Navbar";
-import { ParticleBackdrop } from "@/components/site/ParticleBackdrop";
+import { WaterBackdrop } from "@/components/site/WaterBackdrop";
 import { ProductSection } from "@/components/site/ProductSection";
 import { useScrollScene } from "@/components/site/use-scroll-scene";
-
 const TITLE = "Lane8 — Every swim has a story";
 const DESCRIPTION =
   "Lane8 is one connected platform for swimmers, coaches, parents and clubs. Train, track, improve and compete — and make every improvement count.";
@@ -29,15 +27,14 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [fieldReady, setFieldReady] = useState(false);
   useScrollScene();
 
   return (
     <div className="relative min-h-screen bg-background">
-      <ParticleBackdrop onReadyChange={setFieldReady} />
+      <WaterBackdrop />
       <Navbar />
       <main className="relative z-10">
-        <Hero fieldReady={fieldReady} />
+        <Hero />
         <ProductSection />
       </main>
       <footer className="relative z-10 border-t border-foreground/10 px-5 py-10 sm:px-8">

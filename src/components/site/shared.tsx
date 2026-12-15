@@ -42,7 +42,7 @@ export function SectionHeader({
   className?: string;
 }) {
   return (
-    <Reveal className={className}>
+    <Reveal className={className ?? ""}>
       <p className="font-mono text-[11px] tracking-[0.24em] text-aqua uppercase">
         {index} — {label}
       </p>

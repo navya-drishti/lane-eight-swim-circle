@@ -1,9 +1,6 @@
 import { ArrowRight } from "lucide-react";
 
-import { cn } from "@/lib/utils";
-
 import { DashboardMockup } from "./DashboardMockup";
-import { LaneLines } from "./LaneLines";
 
 const WORDS = ["Train", "Track", "Improve", "Compete"];
 const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as React.CSSProperties;
@@ -32,14 +29,13 @@ function Marquee() {
   );
 }
 
-export function Hero({ fieldReady }: { fieldReady: boolean }) {
+export function Hero() {
   return (
     <section id="top" className="relative flex min-h-svh flex-col overflow-x-clip">
-      {/* 2D lanes: shown until the 3D field is running, and always on mobile / reduced motion */}
-      <LaneLines className={cn("transition-opacity duration-1000", fieldReady ? "opacity-0" : "opacity-100")} />
+      {/* Dark gradient behind the headline so the text stays readable over the water */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_75%_45%,color-mix(in_oklab,var(--electric)_22%,transparent),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--background)_55%,transparent)_0%,color-mix(in_oklab,var(--background)_30%,transparent)_40%,color-mix(in_oklab,var(--background)_65%,transparent)_100%)]"
       />
 
       <div
