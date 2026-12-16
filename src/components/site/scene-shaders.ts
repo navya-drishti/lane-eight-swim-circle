@@ -295,3 +295,30 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }
 `;
+
+export const WORLD_VERTEX = /* glsl */ `
+varying vec3 vWorld;
+void main() {
+  vec4 w = modelMatrix * vec4(position, 1.0);
+  vWorld = w.xyz;
+  gl_Position = projectionMatrix * viewMatrix * w;
+}
+`;
+
+/** Pool floor under the camera while it glides: tiles and black lane lines. */
+export const FLOOR_FRAGMENT = /* glsl */ `
+precision highp float;
+uniform float uOpacity;
+varying vec3 vWorld;
+void main() {
+  float lf = abs(fract(vWorld.x / 5.0 + 0.5) - 0.5) * 5.0;
+  float line = smoothstep(0.5, 0.4, lf);
+  vec2 f = abs(fract(vWorld.xz * 0.5) - 0.5);
+  float grout = smoothstep(0.45, 0.5, max(f.x, f.y));
+  float d = length(vWorld - cameraPosition);
+  float fade = smoothstep(44.0, 6.0, d);
+  vec3 col = mix(vec3(0.14, 0.32, 0.72), vec3(0.004, 0.01, 0.03), line);
+  float a = (line * 0.7 + grout * 0.1 * smoothstep(22.0, 5.0, d) + 0.04) * fade * uOpacity;
+  gl_FragColor = vec4(col, a);
+}
+`;
