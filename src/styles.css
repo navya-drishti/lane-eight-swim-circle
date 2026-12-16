@@ -192,30 +192,18 @@ html.lenis body {
   animation: marquee 36s linear infinite;
 }
 
-/* Static water under the 3D scene; all that shows for reduced motion or without WebGL */
-.water-static {
-  background-color: var(--navy);
-  background-image:
-    radial-gradient(40% 30% at 25% 20%, color-mix(in oklab, var(--electric) 14%, transparent), transparent 70%),
-    radial-gradient(35% 28% at 75% 55%, color-mix(in oklab, var(--aqua) 7%, transparent), transparent 70%),
-    radial-gradient(50% 35% at 45% 90%, color-mix(in oklab, var(--electric) 10%, transparent), transparent 75%),
-    linear-gradient(180deg, color-mix(in oklab, var(--midnight) 60%, var(--navy)), var(--navy));
-}
-/* Vignette plus top-to-bottom gradient so text stays readable over the water */
-.water-veil {
-  background-image:
-    radial-gradient(120% 90% at 50% 50%, transparent 40%, oklch(0.1 0.03 265 / 60%) 100%),
-    linear-gradient(180deg, color-mix(in oklab, var(--navy) 30%, transparent), color-mix(in oklab, var(--navy) 50%, transparent) 50%, color-mix(in oklab, var(--navy) 35%, transparent));
+/* Shared fixed backdrop: one gradient behind the whole page so sections never show a seam */
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #060d1f 0%, #0b1a3a 100%);
 }
 
-/* Section rhythm: 48px on mobile, 72px on desktop */
+/* Section rhythm: one consistent clamp, no section taller than its content */
 .section-pad {
-  padding-block: 48px;
-}
-@media (min-width: 768px) {
-  .section-pad {
-    padding-block: 72px;
-  }
+  padding-block: clamp(48px, 7vw, 88px);
 }
 
 /* Headings reveal by line: slight rise, blur to sharp */

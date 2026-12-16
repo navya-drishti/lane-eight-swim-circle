@@ -120,10 +120,10 @@ void main() {
   p.x += sin(uTime * 0.2 + aSeed * 6.28) * 0.18;
   p.z += cos(uTime * 0.17 + aSeed * 9.1) * 0.18;
 
-  // scrolling: the sheet breaks up and sinks into the pool
-  float s = uSink * uSink;
-  p.y -= s * (1.0 + aSeed * 9.0);
-  p.x += s * sin(aSeed * 40.0) * 2.2;
+  // scrolling: gentle parallax drift — the field persists across the whole page
+  float s = uSink;
+  p.x += s * sin(aSeed * 40.0) * 1.2;
+  p.y += s * (0.5 + aSeed) * 1.5;
 
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   vec4 clip = projectionMatrix * mv;
@@ -143,7 +143,7 @@ void main() {
   gl_Position = clip;
   gl_PointSize = clamp(uDpr * (26.0 + aSeed * 30.0) / max(dist, 0.5), 1.0, 22.0 * uDpr);
   float crest = 0.5 + 0.5 * w / 0.76;
-  vAlpha = smoothstep(40.0, 16.0, dist) * smoothstep(1.2, 4.0, dist) * (0.35 + 0.65 * crest) * (1.0 - smoothstep(0.55, 1.0, uSink));
+  vAlpha = smoothstep(40.0, 16.0, dist) * smoothstep(1.2, 4.0, dist) * (0.35 + 0.65 * crest);
   vMix = clamp(crest * 0.7 + aSeed * 0.5 - 0.2, 0.0, 1.0);
 }
 `;
@@ -155,7 +155,7 @@ varying float vMix;
 void main() {
   float d = length(gl_PointCoord - 0.5) * 2.0;
   float a = smoothstep(1.0, 0.0, d);
-  a = a * a * vAlpha * 0.55;
+  a = a * a * vAlpha * 0.4;
   vec3 col = mix(vec3(0.184, 0.42, 1.0), vec3(0.18, 0.902, 0.839), vMix);
   gl_FragColor = vec4(col, a);
 }
