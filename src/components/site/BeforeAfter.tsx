@@ -10,7 +10,6 @@ import { useRef, useState, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-import { LaneLines } from "./LaneLines";
 import { Logo } from "./Logo";
 import { MockLabel } from "./MockShell";
 import { SectionHeader, Reveal } from "./shared";
@@ -245,8 +244,6 @@ export function BeforeAfter() {
               }
             }}
           >
-            <LaneLines className="opacity-40" />
-
             <motion.p
               style={{ opacity: beforeLabel }}
               className="absolute top-5 left-6 font-mono text-[10px] tracking-[0.22em] text-muted-foreground uppercase"

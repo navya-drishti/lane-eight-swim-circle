@@ -192,50 +192,87 @@ html.lenis body {
   animation: marquee 36s linear infinite;
 }
 
-/* 2D lane fallback: a glint of light travelling down each lane */
-@keyframes lane-glint {
-  from {
-    transform: translateX(-30vw);
-  }
-  to {
-    transform: translateX(110vw);
-  }
+/* Static water under the 3D scene; all that shows for reduced motion or without WebGL */
+.water-static {
+  background-color: var(--navy);
+  background-image:
+    radial-gradient(40% 30% at 25% 20%, color-mix(in oklab, var(--electric) 14%, transparent), transparent 70%),
+    radial-gradient(35% 28% at 75% 55%, color-mix(in oklab, var(--aqua) 7%, transparent), transparent 70%),
+    radial-gradient(50% 35% at 45% 90%, color-mix(in oklab, var(--electric) 10%, transparent), transparent 75%),
+    linear-gradient(180deg, color-mix(in oklab, var(--midnight) 60%, var(--navy)), var(--navy));
 }
-.lane-glint {
-  animation: lane-glint 7s linear infinite;
-  animation-delay: var(--d, 0s);
+/* Vignette plus top-to-bottom gradient so text stays readable over the water */
+.water-veil {
+  background-image:
+    radial-gradient(120% 90% at 50% 50%, transparent 40%, oklch(0.1 0.03 265 / 60%) 100%),
+    linear-gradient(180deg, color-mix(in oklab, var(--navy) 30%, transparent), color-mix(in oklab, var(--navy) 50%, transparent) 50%, color-mix(in oklab, var(--navy) 35%, transparent));
 }
 
-/* CSS fallback for the pool water: slow drifting gradient, mobile / reduced motion / no WebGL */
-@keyframes water-fallback {
-  0% {
-    background-position: 0% 40%, 60% 20%, 30% 100%;
-  }
-  50% {
-    background-position: 60% 60%, 20% 70%, 70% 30%;
-  }
-  100% {
-    background-position: 0% 40%, 60% 20%, 30% 100%;
+/* Section rhythm: 48px on mobile, 72px on desktop */
+.section-pad {
+  padding-block: 48px;
+}
+@media (min-width: 768px) {
+  .section-pad {
+    padding-block: 72px;
   }
 }
-.water-fallback {
-  background-color: #060d1f;
-  background-image:
-    radial-gradient(55% 45% at 30% 35%, color-mix(in oklab, #2f6bff 30%, transparent), transparent 70%),
-    radial-gradient(45% 40% at 70% 60%, color-mix(in oklab, #2ee6d6 16%, transparent), transparent 70%),
-    radial-gradient(70% 60% at 50% 100%, color-mix(in oklab, #2f6bff 20%, transparent), transparent 75%);
-  background-size: 200% 200%;
-  animation: water-fallback 25s ease-in-out infinite;
+
+/* Headings reveal by line: slight rise, blur to sharp */
+.reveal-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em);
+  filter: blur(10px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.9s ease;
+  transition-delay: calc(var(--line, 0) * 130ms);
+}
+.is-in .reveal-word {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Flat pool for reduced motion / no WebGL */
+.pool-static {
+  position: absolute;
+  inset: 6% 3%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--electric) 45%, var(--navy)), color-mix(in oklab, var(--electric) 70%, var(--navy)));
+  transform: perspective(900px) rotateX(35deg);
+}
+.pool-rope {
+  position: absolute;
+  inset-inline: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--pb) 0 8px, var(--foreground) 8px 16px, var(--electric) 16px 24px);
+}
+.pool-swimmer {
+  position: absolute;
+  top: calc(43.75% - 2px);
+  left: calc(2% + var(--pool, 0) * 96%);
+  width: 64px;
+  height: 5px;
+  translate: -100% 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--aqua));
+  box-shadow: 0 0 14px var(--aqua);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-rise,
   .hero-fade,
-  .marquee-track,
-  .lane-glint {
+  .marquee-track {
     animation: none;
   }
-  .water-fallback {
-    animation: none;
+  .reveal-word {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
   }
 }
