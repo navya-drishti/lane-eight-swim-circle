@@ -14,7 +14,7 @@ type Annotation = {
 };
 
 const CLIP = {
-  title: "Maya L. · 100 Free · race-pace turn work",
+  title: "Meera I. · 100 Free · race-pace turn work",
   length: 96,
   poster:
     "https://images.pexels.com/photos/9030298/pexels-photo-9030298.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",

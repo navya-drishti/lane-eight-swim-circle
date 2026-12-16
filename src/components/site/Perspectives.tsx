@@ -43,7 +43,7 @@ const ROLES: Role[] = [
     tab: "Swimmer",
     sub: "My season",
     nav: "Home",
-    who: "Maya Lindqvist",
+    who: "Meera Iyer",
     context: "Swimmer · Senior squad",
     lead: "Know what you are working towards, and see every length move you closer.",
     benefits: [
@@ -110,7 +110,7 @@ const ROLES: Role[] = [
     tab: "Coach",
     sub: "My squad",
     nav: "Training Plan",
-    who: "Dara Okafor",
+    who: "Rohan Deshmukh",
     context: "Head coach · Senior squad",
     lead: "Spend poolside time coaching. The planning, tracking and follow-up live in one place.",
     benefits: [
@@ -126,9 +126,9 @@ const ROLES: Role[] = [
         body: (
           <ul className="mt-2 space-y-2">
             {[
-              ["Maya L.", true],
-              ["Jonas P.", true],
-              ["Iris K.", false],
+              ["Meera I.", true],
+              ["Arjun N.", true],
+              ["Ananya R.", false],
               ["Theo R.", true],
               ["Noor A.", true],
               ["Elin V.", true],
@@ -173,9 +173,9 @@ const ROLES: Role[] = [
         body: (
           <Rows
             items={[
-              ["Maya · turn", "0:27"],
-              ["Jonas · start", "0:03"],
-              ["Iris · finish", "0:41"],
+              ["Meera · turn", "0:27"],
+              ["Arjun · start", "0:03"],
+              ["Ananya · finish", "0:41"],
             ]}
           />
         ),
@@ -188,8 +188,8 @@ const ROLES: Role[] = [
     sub: "Our swimmer",
     preview: true,
     nav: "Competitions",
-    who: "The Lindqvist family",
-    context: "Parent view · Maya",
+    who: "The Mehta family",
+    context: "Parent view · Meera",
     lead: "Stay close to the journey without standing on poolside asking what happened.",
     benefits: [
       { title: "Schedules", text: "Training, meets and pick-up times in one calendar that updates itself." },
@@ -260,7 +260,7 @@ const ROLES: Role[] = [
           <ul className="mt-2 space-y-1.5 text-[10px] leading-snug sm:text-[11.5px]">
             <li>Pick-up moved to 18:30</li>
             <li className="text-ink/60">Heat sheet published</li>
-            <li className="text-ink/60">Coach Dara left a note</li>
+            <li className="text-ink/60">Coach Rohan left a note</li>
           </ul>
         ),
       },
@@ -470,7 +470,7 @@ export function Perspectives() {
             active={role.nav}
             footer={
               <>
-                <MockLabel>Riverside SC</MockLabel>
+                <MockLabel>Riverside SC · Sample data</MockLabel>
                 <p className="text-[11px] text-ink/60">Sample club</p>
               </>
             }

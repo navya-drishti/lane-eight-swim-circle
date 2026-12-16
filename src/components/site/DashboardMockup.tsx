@@ -132,7 +132,7 @@ export function DashboardMockup() {
                 </div>
               ))}
               <div className="mt-auto hidden pt-6 sm:block">
-                <Label>Riverside SC</Label>
+                <Label>Riverside SC · Sample data</Label>
                 <p className="text-[11px] text-ink/60">Senior squad</p>
               </div>
             </aside>
@@ -142,7 +142,7 @@ export function DashboardMockup() {
                 <div className="min-w-0">
                   <Label>Week 14 · Taper</Label>
                   <p className="truncate font-display text-lg font-semibold tracking-tight sm:text-[22px]">
-                    Good morning, Maya
+                    Good morning, Meera
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-ink/10 px-2.5 py-1">

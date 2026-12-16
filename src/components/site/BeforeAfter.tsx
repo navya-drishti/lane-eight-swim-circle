@@ -166,7 +166,7 @@ function ScatterCard({ card, i, progress }: { card: Scattered; i: number; progre
 
 const NODES = [
   { k: "Session", v: "Tue · Threshold", d: "3,200 m · 8 × 100 @ 1:30" },
-  { k: "Feedback", v: "Coach Dara", d: "“Hold the head still off the wall.”" },
+  { k: "Feedback", v: "Coach Rohan", d: "“Hold the head still off the wall.”" },
   { k: "Video", v: "Turn · 0:27", d: "Clip linked to Turn speed goal" },
   { k: "Race result", v: "58.90", d: "100 Free · Heat 3 · Lane 4", pb: true },
 ];
@@ -276,7 +276,7 @@ export function BeforeAfter() {
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <MockLabel>Lane8 swimmer record</MockLabel>
-                    <p className="font-display text-xl font-semibold tracking-tight sm:text-2xl">Maya Lindqvist</p>
+                    <p className="font-display text-xl font-semibold tracking-tight sm:text-2xl">Meera Iyer</p>
                   </div>
                   <Logo className="text-lg" />
                 </div>

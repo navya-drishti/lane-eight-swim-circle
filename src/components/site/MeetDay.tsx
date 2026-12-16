@@ -15,9 +15,9 @@ type Swimmer = {
 };
 
 const SWIMMERS: Swimmer[] = [
-  { id: "maya", name: "Maya Lindqvist", squad: "Senior squad", event: "200m Freestyle" },
-  { id: "jonas", name: "Jonas Petrov", squad: "Senior squad", event: "100m Butterfly" },
-  { id: "iris", name: "Iris Karlsson", squad: "Junior squad", event: "50m Backstroke" },
+  { id: "meera", name: "Meera Iyer", squad: "Senior squad", event: "200m Freestyle" },
+  { id: "arjun", name: "Arjun Nair", squad: "Senior squad", event: "100m Butterfly" },
+  { id: "ananya", name: "Ananya Rao", squad: "Junior squad", event: "50m Backstroke" },
 ];
 
 const STEPS = [
