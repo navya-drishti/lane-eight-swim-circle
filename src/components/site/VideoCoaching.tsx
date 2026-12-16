@@ -55,7 +55,7 @@ export function VideoCoaching() {
   }, [playing]);
 
   return (
-    <section id="coaching" className="relative px-5 pt-32 pb-32 sm:px-8 sm:pt-44">
+    <section id="coaching" className="section-pad relative px-5 sm:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
           index="03"

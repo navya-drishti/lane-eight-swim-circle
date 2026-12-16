@@ -107,12 +107,12 @@ export function SectionHeader({
         </Reveal>
         <RevealHeading
           text={title}
-          className="mt-5 max-w-4xl font-display text-[clamp(2.1rem,4.6vw,4rem)] leading-[1] font-semibold tracking-[-0.04em] text-foreground"
+          className="mt-6 max-w-4xl font-display text-[clamp(2.1rem,4.6vw,4rem)] leading-[1] font-semibold tracking-[-0.04em] text-foreground"
         />
       </div>
       {lead && (
         <Reveal delay={0.15}>
-          <p className={cn("mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg", split && "lg:mt-0 lg:pb-1")}>
+          <p className={cn("mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg", split && "lg:mt-0 lg:pb-1")}>
             {lead}
           </p>
         </Reveal>

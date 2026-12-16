@@ -44,7 +44,7 @@ export function Trust() {
   const q = QUOTES[i]!;
 
   return (
-    <section className="relative px-5 py-28 sm:px-8 sm:py-40">
+    <section className="section-pad relative px-5 sm:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
           index="05"

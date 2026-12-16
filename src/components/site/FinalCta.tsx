@@ -4,9 +4,8 @@ import { Reveal } from "./shared";
 
 export function FinalCta() {
   return (
-    <section id="demo" className="relative overflow-hidden px-5 pt-32 pb-24 sm:px-8 sm:pt-44">
-      {/* Dim the water behind a deep navy wash so the CTA reads clearly */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-background/78" />
+    <section id="demo" className="section-pad relative overflow-hidden px-5 sm:px-8">
+      {/* Soft radial glow only — the shared fixed background shows through, no hard wash */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_0%,color-mix(in_oklab,var(--electric)_16%,transparent),transparent_75%)]"
@@ -47,7 +46,7 @@ export function FinalCta() {
         </div>
       </Reveal>
 
-      <footer className="relative mx-auto mt-24 max-w-7xl border-t border-foreground/10 px-0 py-10 sm:px-8">
+      <footer className="relative mx-auto mt-16 max-w-7xl px-0 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="font-display font-bold text-xl tracking-[-0.04em] text-foreground">
             Lane<span className="text-pb">8</span>.

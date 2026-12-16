@@ -79,7 +79,7 @@ void main() {
   vec3 soft = vec3(0.30, 0.52, 1.0);
   vec3 aqua = vec3(0.18, 0.902, 0.839);
 
-  vec3 col = mix(navy, blue, lane * 0.85);
+  vec3 col = mix(navy, blue, lane * 0.35);
   col *= 0.82 + 0.34 * uv.y;                       // light always comes from above
   col += soft * 0.05 * (1.0 - depth) * uv.y * uv.y; // glow of the surface at the top of the page
   col += aqua * 0.03 * finish * (0.4 + uv.y);

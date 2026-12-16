@@ -104,7 +104,7 @@ export function Faq() {
   const empty = results.length === 0;
 
   return (
-    <section id="faq" className="relative px-5 py-28 sm:px-8 sm:py-40">
+    <section id="faq" className="section-pad relative px-5 sm:px-8">
       <div className="mx-auto max-w-4xl">
         <SectionHeader
           index="06"

@@ -8,7 +8,7 @@ const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as React.CSSProper
 function Marquee() {
   const run = [...WORDS, ...WORDS, ...WORDS];
   return (
-    <div className="relative overflow-hidden border-y border-foreground/10 bg-background/40 py-4 backdrop-blur-sm">
+    <div className="relative overflow-hidden bg-background/25 py-4 backdrop-blur-sm">
       <p className="sr-only">Train. Track. Improve. Compete.</p>
       <div aria-hidden className="marquee-track flex w-max">
         {[0, 1].map((copy) => (

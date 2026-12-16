@@ -200,7 +200,7 @@ export function BeforeAfter() {
   };
 
   return (
-    <section className="relative border-y border-foreground/10 bg-midnight px-5 py-28 sm:px-8 sm:py-40">
+    <section className="section-pad relative px-5 sm:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
           index="02"
